@@ -1,0 +1,14 @@
+{
+  "name": "otomatisasi-fasih",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "node scripts/login.js",
+    "approve": "node scripts/approve.js",
+    "whereami": "node scripts/whereami.js"
+  },
+  "dependencies": {
+    "playwright": "^1.52.0"
+  }
+}

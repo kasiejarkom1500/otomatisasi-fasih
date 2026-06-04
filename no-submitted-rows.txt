@@ -1,0 +1,276 @@
+Surveys
+GC PBI 2026 [TAHAP 2] - PENDATAAN
+pencacahan
+2026
+1 Apr 2026 s.d 4 Jun 2026
+berakhir hari ini
+Kembali ke Aplikasi Lama
+UMUM
+Ringkasan
+Lookup
+PERIODE
+2026
+1 / 1
+Ctrl+B
+2026
+01 Apr 2026 - 04 Jun 2026
+UMUM
+Dasbor
+Data
+MANAJEMEN SAMPEL
+Tarik Sampel
+MANAJEMEN AKSES
+Petugas
+Ctrl+S
+Data
+
+Data hasil pendataan
+
+Status Assignment
+2.080
+SUBMITTED BY PENCACAH
+Target
+Non-target
+Semua
+Aksi Lainnya
+Kolom
+	
+Kode Identitas
+	
+Nama Kepala Keluarga
+	
+Nama Anggota Keluarga Lain
+	
+Alamat
+	
+Keberadaan Keluarga
+	
+Status
+	
+Mode
+	
+Petugas Saat Ini
+	
+Keterangan
+	
+	
+1506050005000000 - 8
+	
+SITI AISYAH
+	
+DWI YUL MAULINA
+	
+JL. AGUNG
+	
+0. Tidak Ditemukan (STOP)
+	SUBMITTED BY PENCACAH	
+CAPI
+	
+choiriyah26@yahoo.co.id
+Pencacah
+	-	
+
+	
+1506050005000000 - 5
+	
+HERMAN
+	
+APRILYA
+	
+JL S HASANUDDIN
+	
+0. Tidak Ditemukan (STOP)
+	SUBMITTED BY PENCACAH	
+CAPI
+	
+choiriyah26@yahoo.co.id
+Pencacah
+	-	
+
+	
+1506050005000000 - 6
+	
+IBRAHIM
+	
+-
+	
+JL. SEGARA
+	
+1. Ditemukan
+	SUBMITTED BY PENCACAH	
+CAPI
+	
+choiriyah26@yahoo.co.id
+Pencacah
+	-	
+
+	
+1506050010000800 - 3
+	
+SAKKA
+	
+-
+	
+PARIT 8
+	
+1. Ditemukan
+	SUBMITTED BY PENCACAH	
+CAPI
+	
+sripaulaagualiani@gmail.com
+Pencacah
+	-	
+
+	
+1506032004000700 - 8
+	
+SUGIONO
+	
+LILI AZIZAH
+	
+JL PALEMBANG
+	
+5. Tidak dapat ditemui sampai akhir pendataan
+	SUBMITTED BY PENCACAH	
+CAPI
+	
+dettaharun@gmail.com
+Pencacah
+	-	
+
+	
+1506050005003000 - 1
+	
+KUMAIDI
+	
+ARBAIYAH
+	
+PARIT 10 NIPAH PANJANG II
+	
+5. Tidak dapat ditemui sampai akhir pendataan
+	SUBMITTED BY PENCACAH	
+CAPI
+	
+choiriyah26@yahoo.co.id
+Pencacah
+	-	
+
+	
+1506032004000700 - 7
+	
+SUANDA
+	
+HERLINA SYAFITRI
+	
+JL. HAJI ADAM
+	
+5. Tidak dapat ditemui sampai akhir pendataan
+	SUBMITTED BY PENCACAH	
+CAPI
+	
+dettaharun@gmail.com
+Pencacah
+	-	
+
+	
+1506032004000101 - 2
+	
+IGO RISWANTO
+	
+RIZKA JUNITA SARI
+	
+JL. HANG TUAH
+	
+5. Tidak dapat ditemui sampai akhir pendataan
+	SUBMITTED BY PENCACAH	
+CAPI
+	
+dettaharun@gmail.com
+Pencacah
+	-	
+
+	
+1506050005002000 - 5
+	
+TRIYONO
+	
+SUKMA YANTI
+	
+JL. SARI JAYA
+	
+5. Tidak dapat ditemui sampai akhir pendataan
+	SUBMITTED BY PENCACAH	
+CAPI
+	
+choiriyah26@yahoo.co.id
+Pencacah
+	-	
+
+	
+1506032004000101 - 1
+	
+FIRDAUS
+	
+UCI MARDILA SARI
+	
+JL. HANGTUAH
+	
+5. Tidak dapat ditemui sampai akhir pendataan
+	SUBMITTED BY PENCACAH	
+CAPI
+	
+dettaharun@gmail.com
+Pencacah
+	-	
+10 row(s)
+
+Rows per page
+
+10
+Page 1
+of
+208
+Assignment Detail
+
+1506050005000000 - 8
+SUBMITTED BY Pencacah
+Review
+Informasi Assignment
+PERIODE SURVEI
+39136966-8f3c-4a0c-915b-0f65eb223475
+KODE IDENTITAS
+1506050005000000 - 8
+NAMA KEPALA KELUARGA
+SITI AISYAH
+NAMA ANGGOTA KELUARGA LAIN
+DWI YUL MAULINA
+ALAMAT
+JL. AGUNG
+KEBERADAAN KELUARGA
+0. Tidak Ditemukan (STOP)
+STATUS ASSIGNMENT
+SUBMITTED BY Pencacah
+STATUS PENCACAHAN
+4
+TIPE SAMPEL
+PRIMARY
+PROVINSI
+JAMBI
+KABUPATEN/KOTA
+TANJUNG JABUNG TIMUR
+KECAMATAN
+NIPAH PANJANG
+DESA/KELURAHAN
+NIPAH PANJANG II
+SLS
+TIDAK ADA
+SUBSLS
+TIDAK ADA
+Struktur Assignment
+Choiriyahsulaily
+Pencacah
+Riwayat Assignment
+SUBMITTED BY Pencacah
+31 Mei 2026, 21:04:43
+Close
+,

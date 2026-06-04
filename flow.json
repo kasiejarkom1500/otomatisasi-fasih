@@ -1,0 +1,7 @@
+[
+  {
+    "name": "Example: wait for dashboard",
+    "action": "waitForSelector",
+    "selector": "body"
+  }
+]
