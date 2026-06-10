@@ -33,11 +33,18 @@ export const config = {
   debugKeepOpen: String(process.env.DEBUG_KEEP_OPEN ?? 'false').toLowerCase() === 'true',
   headless: String(process.env.HEADLESS ?? 'false').toLowerCase() === 'true',
   authStatePath: path.resolve('auth-state.json'),
-  flowPath: path.resolve(process.env.FLOW_FILE ?? 'flow.json')
+  flowPath: path.resolve(process.env.FLOW_FILE ?? 'flow.json'),
+  noteligibleLink: process.env.NOT_ELIGIBLE_LINK,
 };
 
 export function requireApproveUrl() {
   if (!config.approveUrl) {
     throw new Error('APPROVE_URL is required. Copy .env.example to .env and set the real website URL.');
+  }
+}
+
+export function requirenotEligibleLink() {
+  if (!config.noteligibleLink) {
+    throw new Error('NOT_ELIGIBLE_LINK is required. Copy .env.example to .env and set the real not eligible link URL.');
   }
 }

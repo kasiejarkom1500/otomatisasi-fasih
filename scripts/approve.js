@@ -15,13 +15,19 @@ const browser = await chromium.launch({
 });
 
 const context = await browser.newContext({
-  storageState: config.authStatePath
+  storageState: config.authStatePath,
+  viewport: {
+    width: 1432,
+    height: 768
+  }
 });
 
 const page = await context.newPage();
 page.setDefaultTimeout(config.timeoutMs);
 page.setDefaultNavigationTimeout(config.timeoutMs);
 let approvedCount = 0;
+const approvedItems = [];
+let stopReason = '';
 
 try {
   await gotoSlow(page, 'https://fasih-sm.bps.go.id/survey-collection/survey');
@@ -35,7 +41,7 @@ try {
     await gotoSlow(page, config.directDataUrl);
   }
 
-  if (!config.directDataUrl || !(await isDataTableVisible(page))) {
+  if (!config.directDataUrl || !(await waitForDataTableVisible(page))) {
     await openDataPageFromSurveyList(page);
     await applySubmittedByPencacahFilter(page);
   }
@@ -49,11 +55,13 @@ try {
     if (!(await identityLink.isVisible().catch(() => false))) {
       await debugNoRows(page);
       console.log('No submitted rows found. Stopping.');
+      stopReason = 'no submitted rows found';
       break;
     }
 
     const identityText = await identityLink.innerText();
-    console.log(`Opening ${identityText.trim()}`);
+    const trimmedIdentityText = identityText.trim();
+    console.log(`Opening item ${approvedCount + 1}: ${trimmedIdentityText}`);
     await identityLink.click();
 
     const reviewButton = page.getByRole('button', { name: 'Review' });
@@ -70,7 +78,8 @@ try {
     await reviewPage.close();
 
     approvedCount += 1;
-    console.log(`Approved ${approvedCount} item(s).`);
+    approvedItems.push(trimmedIdentityText);
+    console.log(`Confirmed item ${approvedCount}: ${trimmedIdentityText}`);
 
     await page.bringToFront();
     await page.reload({ waitUntil: 'commit', timeout: config.timeoutMs }).catch(() => {});
@@ -78,12 +87,18 @@ try {
     await applySubmittedByPencacahFilter(page);
   }
 
-  console.log(`Approve flow completed. Total approved: ${approvedCount}`);
+  if (!stopReason && config.maxApprovals && approvedCount >= config.maxApprovals) {
+    stopReason = `reached MAX_APPROVALS=${config.maxApprovals}`;
+  }
+
+  console.log(`Approve flow completed. Reason: ${stopReason || 'loop ended'}. Total confirmed: ${approvedCount}`);
+  console.log('Confirmed identities:');
+  console.log(approvedItems.length ? approvedItems.map((item) => `- ${item}`).join('\n') : '- none');
 } catch (error) {
   console.error(error);
   await debugNoRows(page);
 } finally {
-  if (config.debugKeepOpen) {
+  if (config.debugKeepOpen && !config.headless) {
     await pauseBeforeClose(page);
   }
 
@@ -142,6 +157,21 @@ async function waitForDataTable(page) {
 
 async function isDataTableVisible(page) {
   return page.getByText('Kode Identitas', { exact: true }).isVisible().catch(() => false);
+}
+
+async function waitForDataTableVisible(page) {
+  console.log('Waiting for direct data table...');
+
+  const visible = await page.getByText('Kode Identitas', { exact: true }).waitFor({
+    state: 'visible',
+    timeout: config.timeoutMs
+  }).then(() => true).catch(() => false);
+
+  if (!visible) {
+    console.log('Direct data table did not appear. Falling back to normal navigation.');
+  }
+
+  return visible;
 }
 
 async function debugNoRows(page) {

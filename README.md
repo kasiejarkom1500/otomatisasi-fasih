@@ -4,7 +4,7 @@ This project has two steps:
 
 1. Open the website so you can log in manually.
 2. Reuse that saved login session to run the steps before approval.
-3. Click the approve button.
+3. Run the script to approve.
 
 ## Setup
 
