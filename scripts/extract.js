@@ -52,23 +52,26 @@ let stopReason='';
 let dataNotEligible=[];
 
 try {
-  await gotoSlow(page, 'https://fasih-sm.bps.go.id/survey-collection/survey');
+  await gotoSlow(page,'https://fasih-sm.bps.go.id/');
 
-  const newVersionLink = page.getByRole('link', { name: 'beralih ke versi terbaru.' });
-  if (await newVersionLink.isVisible().catch(() => false)) {
+  const newVersionLink=page.getByRole('link',{name: 'beralih ke versi terbaru.'});
+  if(await newVersionLink.isVisible().catch(() => false)) {
     await newVersionLink.click();
   }
 
-  if(config.noteligibleLink) {
-    await gotoSlow(page,config.noteligibleLink);
+  // if(config.noteligibleLink) {
+  //   await gotoSlow(page,config.noteligibleLink);
 
-    await waitForDataTableVisible(page);
-    await applyFilterWilayah(page);
-  }
+  //   await waitForDataTableVisible(page);
+  //   await applyFilterWilayah(page);
+  // }
 
-  if(!config.noteligibleLink||!(await waitForDataTableVisible(page))) {
+  if(true) {
     await openDataPageFromSurveyList(page);
-    await applyTidakEligibleFilter(page);
+    // await applyTidakEligibleFilter(page);
+    await applySearchbyFill(page,'4. Tidak Eligible');
+    await waitEnter();
+    await applyFilterWilayah(page);
   }
   const pager=page.locator('div').filter({
     has: page.locator('span',{hasText: /^of$/})
@@ -76,10 +79,13 @@ try {
 
   const spans=pager.locator('span');
   const maxPage=parseInt(await spans.nth(2).innerText(),10);
-  const excelRows=[];
 
   console.log(`Max page: ${maxPage}`);
 
+  const progress=loadProgress();
+
+  const processed=new Set(progress.processed);
+  const excelRows=progress.excelRows??[];
 
   while(true) {
     await waitForDataTable(page);
@@ -101,10 +107,7 @@ try {
     //   break;
     // }
 
-    const progress=loadProgress();
 
-    const processed=new Set(progress.processed);
-    const excelRows=progress.excelRows;
 
     for(let index=0;index<count;index+=1) {
       try {
@@ -128,6 +131,16 @@ try {
         await reviewButton.waitFor({state: 'visible',timeout: config.timeoutMs});
 
         const popupPromise=page.waitForEvent('popup');
+        const namaKK=await page
+          .locator('//div[text()="Nama Kepala Keluarga"]/following-sibling::div[1]//span')
+          .innerText();
+
+        const namaART=await page
+          .locator('//div[text()="Nama Anggota Keluarga Lain"]/following-sibling::div[1]//span')
+          .innerText();
+
+        console.log(namaKK);
+        console.log(namaART);
         await reviewButton.click();
 
         const reviewPage=await popupPromise;
@@ -145,12 +158,19 @@ try {
 
         excelRows.push({
           identitas: trimmedIdentityText,
+          namaKK: namaKK,
+          namaART: namaART,
           catatan: catatan
         });
 
+        const safeCatatan=(catatan||'')
+          .replace(/"/g,'""')
+          .replace(/\r?\n/g,' | ');
+
         fs.appendFileSync(
           'hasil_catatan.csv',
-          `"${trimmedIdentityText}","${catatan.replace(/"/g,'""')}"\n`
+          `"${trimmedIdentityText}","${namaKK}","${namaART}","${safeCatatan}"\n`,
+          'utf8'
         );
 
         processed.add(trimmedIdentityText);
@@ -232,23 +252,29 @@ try {
 }
 
 async function applyTidakEligibleFilter(page) {
-  const url = new URL(page.url());
-  url.searchParams.set('page', config.dataPage);
-  url.searchParams.set('perPage', '50');
-  url.searchParams.set('search', '4.+Tidak+Eligible');
+  const url=new URL(page.url());
+  url.searchParams.set('page',config.dataPage);
+  url.searchParams.set('perPage','50');
+  url.searchParams.set('search','4.+Tidak+Eligible');
 
-  await gotoSlow(page, url.toString());
+  await gotoSlow(page,url.toString());
   await page.waitForLoadState('networkidle').catch(() => {});
 }
 
-// async function openDataPageFromSurveyList(page) {
-//   await gotoSlow(page, 'https://fasih-sm.bps.go.id/app/surveys?page=0&perPage=10&layout=list');
+async function applySearchbyFill(page,searchTerm) {
+  const searchInput=page.getByPlaceholder('Cari...');
+  await searchInput.fill(searchTerm);
+  await searchInput.press('Enter');
+}
 
-//   await page.getByRole('tab', { name: 'Pencacahan' }).click();
-//   await page.getByRole('link', { name: 'GC PBI 2026 [TAHAP 2] -' }).click();
-//   await page.getByRole('link', { name: '01 April 2026 - 04 Juni 2026' }).click();
-//   await page.getByRole('link', { name: 'Data', exact: true }).click();
-// }
+async function openDataPageFromSurveyList(page) {
+  await gotoSlow(page,'https://fasih-sm.bps.go.id/app/surveys?page=0&perPage=10&layout=list');
+
+  await page.getByRole('tab',{name: 'Pencacahan'}).click();
+  await page.getByRole('link',{name: 'GC PBI 2026 [TAHAP 2] -'}).click();
+  await page.getByRole('link',{name: '01 April 2026 - 04 Juni 2026'}).click();
+  await page.getByRole('link',{name: 'Data',exact: true}).click();
+}
 
 async function applyFilterWilayah(page) {
   await page.locator('svg.tabler-icon-filter').click();
@@ -259,8 +285,8 @@ async function applyFilterWilayah(page) {
   await page.getByRole('option',{name: '[15] JAMBI'}).waitFor();
   await page.getByRole('option',{name: '[15] JAMBI'}).click();
   await dialog.getByRole('combobox').nth(1).click();
-  await page.getByRole('option',{name: '[01] KERINCI'}).waitFor();
-  await page.getByRole('option',{name: '[01] KERINCI'}).click();
+  await page.getByRole('option',{name: '[05] MUARO JAMBI'}).waitFor();
+  await page.getByRole('option',{name: '[05] MUARO JAMBI'}).click();
   await dialog.getByRole('button',{name: 'Close'}).click();
 
 }
@@ -356,6 +382,13 @@ async function pauseBeforeClose(page) {
 
   const rl=readline.createInterface({input,output});
   await rl.question('');
+  rl.close();
+}
+
+async function waitEnter() {
+  const rl=readline.createInterface({input,output});
+
+  await rl.question('Tekan Enter untuk lanjut...');
   rl.close();
 }
 

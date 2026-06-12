@@ -3,3 +3,5 @@ auth-state.json
 .auth/
 .env
 hasil_catatan.xlsx
+hasil/
+progress.json
